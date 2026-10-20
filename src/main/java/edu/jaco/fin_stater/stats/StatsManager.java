@@ -33,9 +33,6 @@ public class StatsManager {
     @Autowired
     CategorizedRepository categorizedRepository;
 
-    @Autowired
-    ViewAvarageRepository balanceAvarageRepository;
-
     @Setter
     private String currentView = "Main";
 
@@ -158,8 +155,10 @@ public class StatsManager {
     }
 
     public void calculateBalance(List<Transaction> transactions) {
-        logger.info("calculateBalance - entered, number of transactions: {}", transactions.size());
+        logger.info("calculateBalance - entered - number of transactions: {}", transactions.size());
         logger.info("example row: {}", transactions.get(0));
+
+        //List<View> views = viewRepository.findByViewName(currentView);
 
         Comparator<Transaction> transactionDateComparator = Comparator.comparing(Transaction::getDate);
         Optional<Transaction> minTransactionDate = transactions.stream().min(transactionDateComparator);
@@ -190,14 +189,25 @@ public class StatsManager {
                 .mapToDouble(tr -> tr.getAmount())
                 .sum();
 
-        balanceAvarageRepository.save(new ViewAvarage(minTransactionDate.get().getDate(),
+        Period period = Period.between(minTransactionDate.get().getDate(), maxTransactionDate.get().getDate());
+        long monthsCount = period.getYears()*12 + period.getMonths();
+        if (period.getDays() > 0) monthsCount++;
+        double avgIncome = income/monthsCount;
+        double avgExpense = expenses/monthsCount;
+        double avgBalance = balance/monthsCount;
+        logger.info("calculateBalance - Calculated avgs - period: " + period + ", monthsCount: " + monthsCount + ", avgIncome: " + avgIncome);
+
+        viewRepository.save(new View(
+                currentView,
+                minTransactionDate.get().getDate(),
                 maxTransactionDate.get().getDate(),
                 income,
                 expenses,
                 excluded,
                 balance,
-                currentView,
-                0, 0, 0));
+                avgIncome,
+                avgExpense,
+                avgBalance));
     }
 
     public void updateBalance(List<Transaction> transactions) {
@@ -370,35 +380,6 @@ public class StatsManager {
 
         if (categorizedRepository.count() != 0) categorizedRepository.deleteAll();
         categorizedRepository.saveAll(categorized);
-    }
-
-    public void calculateBalanceAvarage(String viewName) {
-        currentView = viewName;
-        calculateBalanceAvarage();
-    }
-
-    public void calculateBalanceAvarage() {
-        logger.info("calculateBalanceAvarage - entered");
-
-        List<View> views = viewRepository.findByViewName(currentView);
-        logger.info("calculateBalanceAvarage - Views count: " + views.size());
-
-        View view = views.get(0);
-        Period period = Period.between(view.getFromDate(), view.getToDate());
-        long monthsCount = period.getYears()*12 + period.getMonths();
-        if (period.getDays() > 0) monthsCount++;
-        double avgIncome = view.getIncome()/monthsCount;
-        double avgExpense = view.getExpenses()/monthsCount;
-        double avgBalance = view.getPeriodBalance()/monthsCount;
-        logger.info("calculateBalanceAvarage - Calculated avgs - period: " + period + ", monthsCount: " + monthsCount + ", avgIncome: " + avgIncome);
-
-        List<ViewAvarage> avarageViews = balanceAvarageRepository.findByViewName(currentView);
-        logger.info("calculateBalanceAvarage - avarage views count: " + avarageViews.size());
-        ViewAvarage viewAvarage = avarageViews.get(0);
-        viewAvarage.setAvarageIncome(avgIncome);
-        viewAvarage.setAvarageExpenses(avgExpense);
-        viewAvarage.setAvarageBalance(avgBalance);
-        balanceAvarageRepository.save(viewAvarage);
     }
 
     public Map<YearMonth, Set<CategorizedMonthly>> calculateCategorizedMonthly() {

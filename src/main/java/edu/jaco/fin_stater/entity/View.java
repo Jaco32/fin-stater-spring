@@ -1,19 +1,25 @@
 package edu.jaco.fin_stater.entity;
 
+import jakarta.annotation.Nullable;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDate;
 
 @Entity
 @Getter
 @Setter
+@NoArgsConstructor
+@RequiredArgsConstructor
 public class View {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
+    @Nullable
     private Long id;
+
+    @Column(name = "view_name")
+    private String viewName;
 
     @Column(name = "from_date")
     private LocalDate fromDate;
@@ -28,18 +34,25 @@ public class View {
     @Column(name = "period_balance")
     private double periodBalance;
 
-    @Column(name = "view_name")
-    protected String viewName;
+    @Column(name = "avarage_income")
+    private double avarageIncome;
 
-    public View() {}
+    @Column(name = "avarage_expenses")
+    private double avarageExpenses;
 
-    public View(LocalDate from,
+    @Column(name = "avarage_balance")
+    private double avarageBalance;
+
+    public View(String viewName,
+                LocalDate from,
                 LocalDate to,
                 double income,
                 double expenses,
                 double excluded,
                 double periodBalance,
-                String viewName)
+                double avarageIncome,
+                double avarageExpenses,
+                double avarageBalance)
     {
         this.fromDate = from;
         this.toDate = to;

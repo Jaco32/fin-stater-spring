@@ -28,9 +28,6 @@ public class StatsController {
     CategorizedRepository categorizedRepository;
 
     @Autowired
-    ViewAvarageRepository balanceAvarageRepository;
-
-    @Autowired
     CategorizedMonthlyRepository categorizedMonthlyRepository;
 
     @Autowired
@@ -61,13 +58,6 @@ public class StatsController {
     }
 
     @CrossOrigin
-    @GetMapping("avarage")
-    public List<ViewAvarage> getBalanceAvarage(@RequestHeader("mode") String mode) {
-        logger.info("getBalanceAvarage - entered");
-        return balanceAvarageRepository.findAll();
-    }
-
-    @CrossOrigin
     @GetMapping("categorizedmonthly")
     public List<CategorizedMonthly> getCategorizedMonthly(@RequestHeader("mode") String mode) {
         logger.info("getCategorizedMonthly - entered");
@@ -84,7 +74,6 @@ public class StatsController {
 
         List<Transaction> transactions = transactionRespository.findAllById(idxs);
         statsManager.calculateBalance(transactions, name);
-        statsManager.calculateBalanceAvarage(name);
     }
 
     @CrossOrigin
@@ -103,7 +92,6 @@ public class StatsController {
         categorizedMonthlyRepository.deleteAll();
         balanceMonthlyRepository.deleteAll();
         categorizedRepository.deleteAll();
-        balanceAvarageRepository.deleteAll();
         viewRepository.deleteAll();
         transactionRespository.deleteAll();
 

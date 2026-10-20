@@ -84,7 +84,6 @@ public class TransactionController {
         Map<YearMonth, Set<CategorizedMonthly>> calegorizedMonthly = statsManager.calculateCategorizedMonthly();
         statsManager.calculateBalanceMonthly(calegorizedMonthly);
         statsManager.calculateCategorized();
-        statsManager.calculateBalanceAvarage();
 
         logger.info("uploadTransactions - exiting");
     }
@@ -105,7 +104,6 @@ public class TransactionController {
         Map<YearMonth, Set<CategorizedMonthly>> calegorizedMonthly = statsManager.calculateCategorizedMonthly();
         statsManager.calculateBalanceMonthly(calegorizedMonthly);
         statsManager.calculateCategorized();
-        statsManager.calculateBalanceAvarage();
 
         logger.info("addTransactions - exiting");
     }
@@ -125,7 +123,6 @@ public class TransactionController {
         Map<YearMonth, Set<CategorizedMonthly>> calegorizedMonthly = statsManager.calculateCategorizedMonthly();
         statsManager.calculateBalanceMonthly(calegorizedMonthly);
         statsManager.calculateCategorized();
-        statsManager.calculateBalanceAvarage();
 
         logger.info("toogleTransactionForStats - exiting");
     }
