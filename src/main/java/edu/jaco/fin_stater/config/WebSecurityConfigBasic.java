@@ -13,7 +13,7 @@ public class WebSecurityConfigBasic {
 
     @Bean
     public SecurityFilterChain securityFilterChainBasic(HttpSecurity httpSecurityBuilder) throws Exception {
-        httpSecurityBuilder.securityMatcher("/user/login", "/transaction")
+        httpSecurityBuilder.securityMatcher("/user/login", "/transaction", "/transaction/upload/")
                 .csrf().disable()
                 .cors(cors -> cors.configure(httpSecurityBuilder))
                 .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())

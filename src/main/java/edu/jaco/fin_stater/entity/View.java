@@ -10,12 +10,10 @@ import java.time.LocalDate;
 @Getter
 @Setter
 @NoArgsConstructor
-@RequiredArgsConstructor
 public class View {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    @Nullable
     private Long id;
 
     @Column(name = "view_name")
@@ -54,12 +52,15 @@ public class View {
                 double avarageExpenses,
                 double avarageBalance)
     {
+        this.viewName = viewName;
         this.fromDate = from;
         this.toDate = to;
         this.income = income;
         this.expenses = expenses;
         this.excluded = excluded;
         this.periodBalance = periodBalance;
-        this.viewName = viewName;
+        this.avarageIncome = avarageIncome;
+        this.avarageExpenses = avarageExpenses;
+        this.avarageBalance = avarageBalance;
     }
 }

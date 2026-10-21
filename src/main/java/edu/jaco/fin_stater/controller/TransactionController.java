@@ -72,9 +72,12 @@ public class TransactionController {
     @PostMapping("upload/")
     public void uploadTransactions(@RequestHeader("mode") String mode,
                                    @RequestHeader("Content-Type") String contentType,
-                                   @RequestBody byte[] fileContent) throws CsvValidationException, IOException
+                                   @RequestBody byte[] fileContent,
+                                   Authentication authentication) throws CsvValidationException, IOException
     {
         logger.info("uploadTransactions - entered");
+
+        userRoutingDataSource.setLookupKey(authentication.getName().toUpperCase());
 
         if(contentType.equals("text/csv")) santanderTranzMgr.loadTransactionsFromAPI(fileContent);
         else pkoBpTranzMgr.loadTransactionsFromAPI(fileContent);

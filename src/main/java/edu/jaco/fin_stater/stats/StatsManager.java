@@ -195,7 +195,7 @@ public class StatsManager {
         double avgIncome = income/monthsCount;
         double avgExpense = expenses/monthsCount;
         double avgBalance = balance/monthsCount;
-        logger.info("calculateBalance - Calculated avgs - period: " + period + ", monthsCount: " + monthsCount + ", avgIncome: " + avgIncome);
+        logger.info("calculateBalance - avgs for period: {}, monthsCount: {}, avgIncome: {}, avgExpense: {}, avgBalance: {}", period, monthsCount, avgIncome, avgExpense, avgBalance);
 
         viewRepository.save(new View(
                 currentView,

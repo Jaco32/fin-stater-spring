@@ -20,7 +20,7 @@ public class WebSecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
-        httpSecurity.securityMatcher("/transaction/upload/", "/transaction/add/", "/transaction/toogleforstats/*",
+        httpSecurity.securityMatcher("/transaction/add/", "/transaction/toogleforstats/*",
                         "/stat", "/stat/*", "/stat/view/*", "/stat/view/switch/*", "/stat/clear")
                 .csrf().disable()
                 .cors(cors -> cors.configure(httpSecurity))
@@ -32,7 +32,7 @@ public class WebSecurityConfig {
                         authorize.requestMatchers(HttpMethod.PATCH, "/stat/view/*", "/stat/clear").permitAll()
                 )
                 .authorizeHttpRequests(authorize -> authorize.requestMatchers(HttpMethod.POST, "/stat/view/switch/*").permitAll())
-                .authorizeHttpRequests(authorize -> authorize.requestMatchers(HttpMethod.POST, "/transaction/upload/", "/transaction/add/").permitAll());
+                .authorizeHttpRequests(authorize -> authorize.requestMatchers(HttpMethod.POST, "/transaction/add/").permitAll());
 
         return httpSecurity.build();
     }

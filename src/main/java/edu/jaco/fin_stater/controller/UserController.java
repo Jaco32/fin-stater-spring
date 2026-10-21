@@ -101,7 +101,6 @@ public class UserController {
             "excluded float(53) not null," +
             "to_date date," +
             "id bigint not null," +
-            "dtype varchar(31) not null," +
             "view_name varchar(255)," +
             "primary key (id))";
 
