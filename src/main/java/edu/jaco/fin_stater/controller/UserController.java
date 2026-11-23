@@ -175,7 +175,7 @@ public class UserController {
 
     @CrossOrigin
     @PostMapping("create")
-    public void createUser(@RequestHeader("mode") String mode, @RequestBody String creds) {
+    public void createUser(@RequestBody String creds) {
         logger.info("createUser - entered");
 
         String decodedCreds = new String(Base64.getDecoder().decode(creds));

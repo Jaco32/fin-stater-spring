@@ -158,13 +158,11 @@ public class StatsManager {
         logger.info("calculateBalance - entered - number of transactions: {}", transactions.size());
         logger.info("example row: {}", transactions.get(0));
 
-        //List<View> views = viewRepository.findByViewName(currentView);
-
         Comparator<Transaction> transactionDateComparator = Comparator.comparing(Transaction::getDate);
         Optional<Transaction> minTransactionDate = transactions.stream().min(transactionDateComparator);
         Optional<Transaction> maxTransactionDate = transactions.stream().max(transactionDateComparator);
 
-        logger.info("calculateBalance - calculater period - minDate: {}, maxDate: {}", minTransactionDate.get(), maxTransactionDate.get());
+        logger.info("calculateBalance - calculater period - minDate: {}, maxDate: {}", minTransactionDate.get().getDate(), maxTransactionDate.get().getDate());
 
         double income = transactions.stream()
                 .filter(tr -> tr.isUsedForCalculation())
@@ -197,7 +195,20 @@ public class StatsManager {
         double avgBalance = balance/monthsCount;
         logger.info("calculateBalance - avgs for period: {}, monthsCount: {}, avgIncome: {}, avgExpense: {}, avgBalance: {}", period, monthsCount, avgIncome, avgExpense, avgBalance);
 
-        viewRepository.save(new View(
+        List<View> views = viewRepository.findByViewName(currentView);
+        if(views.size() > 0) {
+            View view = views.get(0);
+            view.setIncome(income);
+            view.setExpenses(expenses);
+            view.setExcluded(excluded);
+            view.setPeriodBalance(balance);
+            view.setAvarageIncome(avgIncome);
+            view.setAvarageExpenses(avgExpense);
+            view.setAvarageBalance(avgBalance);
+            viewRepository.save(view);
+        }
+        else {
+            viewRepository.save(new View(
                 currentView,
                 minTransactionDate.get().getDate(),
                 maxTransactionDate.get().getDate(),
@@ -207,41 +218,9 @@ public class StatsManager {
                 balance,
                 avgIncome,
                 avgExpense,
-                avgBalance));
-    }
-
-    public void updateBalance(List<Transaction> transactions) {
-        logger.info("updateBalance - entered");
-
-        double income = transactions.stream()
-                .filter(tr -> tr.isUsedForCalculation())
-                .mapToDouble(tr -> tr.getAmount())
-                .filter(am -> am > 0.0)
-                .sum();
-
-        double expenses = transactions.stream()
-                .filter(tr -> tr.isUsedForCalculation())
-                .mapToDouble(tr -> tr.getAmount())
-                .filter(am -> am < 0.0)
-                .sum();
-
-        double excluded = transactions.stream()
-                .filter(tr -> !tr.isUsedForCalculation())
-                .mapToDouble(tr -> tr.getAmount())
-                .filter(am -> am < 0.0)
-                .sum();
-
-        double balance = transactions.stream()
-                .filter(tr -> tr.isUsedForCalculation())
-                .mapToDouble(tr -> tr.getAmount())
-                .sum();
-
-        View view = viewRepository.findByViewName(currentView).get(0);
-        view.setIncome(income);
-        view.setExpenses(expenses);
-        view.setExcluded(excluded);
-        view.setPeriodBalance(balance);
-        viewRepository.save(view);
+                avgBalance
+            ));
+        }
     }
 
     public void calculateBalanceMonthly(Map<YearMonth, Set<CategorizedMonthly>> categorizedMonthly) {

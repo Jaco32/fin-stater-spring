@@ -51,7 +51,7 @@ public class TransactionController {
     @CrossOrigin
     @GetMapping()
     public List<Transaction> getTransaction(Authentication authentication) {
-        logger.info("getTransaction - entered - user name is: {}", authentication.getName());
+        logger.info("getTransaction - entered");
         userRoutingDataSource.setLookupKey(authentication.getName().toUpperCase());
         return transactionRespository.findAll(Sort.by("date").descending());
     }
@@ -70,8 +70,7 @@ public class TransactionController {
 
     @CrossOrigin
     @PostMapping("upload/")
-    public void uploadTransactions(@RequestHeader("mode") String mode,
-                                   @RequestHeader("Content-Type") String contentType,
+    public void uploadTransactions(@RequestHeader("Content-Type") String contentType,
                                    @RequestBody byte[] fileContent,
                                    Authentication authentication) throws CsvValidationException, IOException
     {
@@ -93,8 +92,7 @@ public class TransactionController {
 
     @CrossOrigin
     @PostMapping("add/")
-    public void addTransactions(@RequestHeader("mode") String mode,
-                                @RequestHeader("Content-Type") String contentType,
+    public void addTransactions(@RequestHeader("Content-Type") String contentType,
                                 @RequestBody byte[] fileContent) throws CsvValidationException, IOException
     {
         logger.info("addTransactions - entered");
@@ -102,8 +100,7 @@ public class TransactionController {
         else pkoBpTranzMgr.loadTransactionsFromAPI(fileContent);
 
         List<Transaction> transactions = transactionRespository.findAll();
-        if (viewRepository.count() > 0) statsManager.updateBalance(transactions);
-        else statsManager.calculateBalance(transactions);
+        statsManager.calculateBalance(transactions);
         Map<YearMonth, Set<CategorizedMonthly>> calegorizedMonthly = statsManager.calculateCategorizedMonthly();
         statsManager.calculateBalanceMonthly(calegorizedMonthly);
         statsManager.calculateCategorized();
@@ -113,7 +110,7 @@ public class TransactionController {
 
     @CrossOrigin
     @PatchMapping("toogleforstats/{id}")
-    public void toogleTransactionForStats(@RequestHeader("mode") String mode, @PathVariable Long id) {
+    public void toogleTransactionForStats(@PathVariable Long id) {
         logger.info("toogleTransactionForStats - entered");
 
         Optional<Transaction> transaction = transactionRespository.findById(id);
@@ -122,7 +119,7 @@ public class TransactionController {
             tr.setUsedForCalculation(!tr.isUsedForCalculation());
             transactionRespository.save(tr);
         });
-        statsManager.updateBalance(transactionRespository.findAll());
+        statsManager.calculateBalance(transactionRespository.findAll());
         Map<YearMonth, Set<CategorizedMonthly>> calegorizedMonthly = statsManager.calculateCategorizedMonthly();
         statsManager.calculateBalanceMonthly(calegorizedMonthly);
         statsManager.calculateCategorized();

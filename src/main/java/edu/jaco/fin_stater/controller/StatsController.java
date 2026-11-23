@@ -1,5 +1,6 @@
 package edu.jaco.fin_stater.controller;
 
+import edu.jaco.fin_stater.config.UserRoutingDataSource;
 import edu.jaco.fin_stater.entity.*;
 import edu.jaco.fin_stater.repo.*;
 import edu.jaco.fin_stater.stats.StatsManager;
@@ -7,6 +8,7 @@ import edu.jaco.fin_stater.entity.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
@@ -36,23 +38,27 @@ public class StatsController {
     @Autowired
     StatsManager statsManager;
 
+    @Autowired
+    UserRoutingDataSource userRoutingDataSource;
+
     @CrossOrigin
     @GetMapping
-    public List<View> getBalance(@RequestHeader("mode") String mode) {
+    public List<View> getBalance(Authentication authentication) {
         logger.info("getBalance - entered");
+        userRoutingDataSource.setLookupKey(authentication.getName().toUpperCase());
         return viewRepository.findAll();
     }
 
     @CrossOrigin
     @GetMapping("month")
-    public List<BalanceMonthly> getBalanceMonthly(@RequestHeader("mode") String mode) {
+    public List<BalanceMonthly> getBalanceMonthly() {
         logger.info("getBalanceMonthly - entered");
         return balanceMonthlyRepository.findAll();
     }
 
     @CrossOrigin
     @GetMapping("categorized")
-    public List<Categorized> getCategorized(@RequestHeader("mode") String mode) {
+    public List<Categorized> getCategorized() {
         logger.info("getCategorized - entered");
         return categorizedRepository.findAll();
     }
@@ -66,7 +72,7 @@ public class StatsController {
 
     @CrossOrigin
     @PatchMapping("view/{name}")
-    public void createView(@RequestHeader("mode") String mode, @PathVariable String name, @RequestBody String indexes) {
+    public void createView(@PathVariable String name, @RequestBody String indexes) {
         List<Long> idxs = Arrays.stream(indexes.split(","))
                 .mapToLong(it -> Long.valueOf(it))
                 .boxed()
@@ -86,7 +92,7 @@ public class StatsController {
 
     @CrossOrigin
     @PatchMapping("clear")
-    public void clearStats(@RequestHeader("mode") String mode) {
+    public void clearStats() {
         logger.info("clearStats - entered");
 
         categorizedMonthlyRepository.deleteAll();
