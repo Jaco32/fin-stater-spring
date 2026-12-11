@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.time.YearMonth;
@@ -70,16 +71,16 @@ public class TransactionController {
 
     @CrossOrigin
     @PostMapping("upload/")
-    public void uploadTransactions(@RequestHeader("Content-Type") String contentType,
-                                   @RequestBody byte[] fileContent,
+    public void uploadTransactions(@RequestParam String fileName,
+                                   @RequestParam MultipartFile fileContent,
                                    Authentication authentication) throws CsvValidationException, IOException
     {
-        logger.info("uploadTransactions - entered");
+        logger.info("uploadTransactions - entered - fileName: {}", fileName);
 
         userRoutingDataSource.setLookupKey(authentication.getName().toUpperCase());
 
-        if(contentType.equals("text/csv")) santanderTranzMgr.loadTransactionsFromAPI(fileContent);
-        else pkoBpTranzMgr.loadTransactionsFromAPI(fileContent);
+        if (fileName.split("\\.")[1].equals("xlsx")) pkoBpTranzMgr.loadTransactionsFromAPI(fileContent.getBytes());
+        else santanderTranzMgr.loadTransactionsFromAPI(fileContent.getBytes());
 
         List<Transaction> transactions = transactionRespository.findAll();
         statsManager.calculateBalance(transactions);

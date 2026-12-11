@@ -88,6 +88,7 @@ public class UserController {
             "'OPLATY_SUBSKRYPCJE'," +
             "'OPLATY_OTHER'," +
             "'OTHER'), " +
+        "file_name varchar(255)," +
         "primary key (id))";
 
     private final String viewTableSql = "create table %s.view (" +
