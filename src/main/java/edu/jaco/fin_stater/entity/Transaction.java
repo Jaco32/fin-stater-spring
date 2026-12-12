@@ -41,7 +41,8 @@ public class Transaction {
     @Column(name = "used_for_calculation")
     private boolean usedForCalculation;
 
-    private String file_name;
+    @Column(name = "file_name")
+    private String fileName;
 
     public Transaction() {}
 }

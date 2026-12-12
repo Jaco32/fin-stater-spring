@@ -79,8 +79,10 @@ public class TransactionController {
 
         userRoutingDataSource.setLookupKey(authentication.getName().toUpperCase());
 
-        if (fileName.split("\\.")[1].equals("xlsx")) pkoBpTranzMgr.loadTransactionsFromAPI(fileContent.getBytes());
-        else santanderTranzMgr.loadTransactionsFromAPI(fileContent.getBytes());
+        if (fileName.split("\\.")[1].equals("xlsx"))
+            pkoBpTranzMgr.loadTransactionsFromAPI(fileContent.getBytes(), fileName);
+        else
+            santanderTranzMgr.loadTransactionsFromAPI(fileContent.getBytes());
 
         List<Transaction> transactions = transactionRespository.findAll();
         statsManager.calculateBalance(transactions);
@@ -89,24 +91,6 @@ public class TransactionController {
         statsManager.calculateCategorized();
 
         logger.info("uploadTransactions - exiting");
-    }
-
-    @CrossOrigin
-    @PostMapping("add/")
-    public void addTransactions(@RequestHeader("Content-Type") String contentType,
-                                @RequestBody byte[] fileContent) throws CsvValidationException, IOException
-    {
-        logger.info("addTransactions - entered");
-        if(contentType.equals("text/csv")) santanderTranzMgr.loadTransactionsFromAPI(fileContent);
-        else pkoBpTranzMgr.loadTransactionsFromAPI(fileContent);
-
-        List<Transaction> transactions = transactionRespository.findAll();
-        statsManager.calculateBalance(transactions);
-        Map<YearMonth, Set<CategorizedMonthly>> calegorizedMonthly = statsManager.calculateCategorizedMonthly();
-        statsManager.calculateBalanceMonthly(calegorizedMonthly);
-        statsManager.calculateCategorized();
-
-        logger.info("addTransactions - exiting");
     }
 
     @CrossOrigin

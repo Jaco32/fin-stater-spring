@@ -35,23 +35,23 @@ public class PkoBpTranzMgr extends TransactionManager {
         try
         {
             Workbook workbook = new XSSFWorkbook(path);
-            parseTransactions(workbook);
+            parseTransactions(workbook, "");
         } catch (IOException | ParseException e) {
             throw new RuntimeException(e);
         }
     }
 
-    public void loadTransactionsFromAPI(byte[] fileContent) {
+    public void loadTransactionsFromAPI(byte[] fileContent, String fileName) {
         try {
             InputStream fileIS = new ByteArrayInputStream(fileContent);
             Workbook workbook = new XSSFWorkbook(fileIS);
-            parseTransactions(workbook);
+            parseTransactions(workbook, fileName);
         } catch (IOException | ParseException e) {
             throw new RuntimeException(e);
         }
     }
 
-    private void parseTransactions(Workbook workbook) throws ParseException {
+    private void parseTransactions(Workbook workbook, String fileName) throws ParseException {
         Sheet sheet = workbook.getSheetAt(0);
         for (int i = sheet.getFirstRowNum() + 1; i <= sheet.getLastRowNum(); i++) {
             Transaction transactionRow = new Transaction();
@@ -103,6 +103,7 @@ public class PkoBpTranzMgr extends TransactionManager {
             subCategorizeRow(transactionRow);
             setTransactionFrequency(transactionRow);
             transactionRow.setUsedForCalculation(true);
+            transactionRow.setFileName(fileName);
 
             TransactionSpecification transactionSpecification = new TransactionSpecification(transactionRow);
             List<Transaction> matchingTransactions = transactionRespository.findAll(transactionSpecification);
