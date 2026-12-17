@@ -1,6 +1,5 @@
 package edu.jaco.fin_stater.entity;
 
-import edu.jaco.fin_stater.transaction.enums.TransactionCategory;
 import edu.jaco.fin_stater.transaction.enums.TransactionFrequency;
 import edu.jaco.fin_stater.transaction.enums.TransactionSubcategory;
 import jakarta.persistence.*;
@@ -26,8 +25,7 @@ public class Transaction {
     private String additional_info = "";
     private String additional_info_2 = "";
 
-    @Enumerated(EnumType.STRING)
-    private TransactionCategory category;
+    private String category;
 
     @Enumerated(EnumType.STRING)
     private TransactionSubcategory subcategory;

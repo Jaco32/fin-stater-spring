@@ -56,18 +56,7 @@ public class UserController {
         "receiver varchar(255)," +
         "sender varchar(255)," +
         "type varchar(255)," +
-        "category enum (" +
-            "'SPOZYWCZE'," +
-            "'CIALO'," +
-            "'TRANSPORT'," +
-            "'OPLATY'," +
-            "'DZIECI'," +
-            "'DOM'," +
-            "'ROWER'," +
-            "'BANKOMAT'," +
-            "'KARTA_KREDYTOWA'," +
-            "'WAKACJE'," +
-            "'OTHER')," +
+        "category varchar(255)," +
         "frequency enum ('MONTHLY','OTHER','YEARLY'), " +
         "subcategory enum (" +
             "'SPOZYWCZE_ZAMAWIANE'," +
@@ -117,46 +106,14 @@ public class UserController {
     private final String categorizedTableSql = "create table %s.categorized (" +
             "expense float(53) not null," +
             "id bigint not null," +
-            "category enum (" +
-                "'TRANSPORT'," +
-                "'BANKOMAT'," +
-                "'DOM'," +
-                "'DZIECI'," +
-                "'CIALO'," +
-                "'KARTA_KREDYTOWA'," +
-                "'OPLATY'," +
-                "'OTHER'," +
-                "'ROWER'," +
-                "'SPOZYWCZE'," +
-                "'CHARYTATYWNE'," +
-                "'VINTED'," +
-                "'REVOLUT'," +
-                "'KONTO_WSPOLNE'," +
-                "'PORCELANA'," +
-                "'ONLINE'), " +
+            "category varchar(255)," +
             "primary key (id))";
 
     private final String categorizedMonthlyTableSql = "create table %s.categorized_monthly (" +
         "expense float(53) not null," +
         "categorized_monthly_id bigint," +
         "id bigint not null," +
-        "category enum (" +
-            "'TRANSPORT'," +
-            "'BANKOMAT'," +
-            "'DOM'," +
-            "'DZIECI'," +
-            "'CIALO'," +
-            "'KARTA_KREDYTOWA'," +
-            "'OPLATY'," +
-            "'OTHER'," +
-            "'ROWER'," +
-            "'SPOZYWCZE'," +
-            "'CHARYTATYWNE'," +
-            "'VINTED'," +
-            "'REVOLUT'," +
-            "'KONTO_WSPOLNE'," +
-            "'PORCELANA'," +
-            "'ONLINE'), " +
+        "category varchar(255)," +
         "primary key (id))";
 
     private final String categorizedSubcategoryTableSql = "create table %s.categorized_subcategory_stat (" +

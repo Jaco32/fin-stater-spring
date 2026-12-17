@@ -42,11 +42,11 @@ public class StatsManager {
         CategoryStats categoryStats = new CategoryStats();
 
         categoryStats.count = transactions.stream()
-                .filter(trRow -> trRow.getCategory() == category)
+                .filter(trRow -> trRow.getCategory().equals(category.name()))
                 .count();
 
         categoryStats.amount = transactions.stream()
-                .filter((trRow -> trRow.getCategory() == category))
+                .filter((trRow -> trRow.getCategory().equals(category.name())))
                 .mapToDouble(trRow -> trRow.getAmount())
                 .sum();
 
@@ -71,7 +71,7 @@ public class StatsManager {
         List<PosDto> posList = new ArrayList<>();
 
         for (Transaction transaction : transactions) {
-            if ((transaction.getCategory() == category) /*&& (transaction.getDate().getMonth() == month)*/) {
+            if ((transaction.getCategory().equals(category.name())) /*&& (transaction.getDate().getMonth() == month)*/) {
                 if (posList.size() > 0) {
                     boolean wasFound = false;
                     for (int i = 0; i < posList.size(); i++) {
@@ -112,7 +112,7 @@ public class StatsManager {
         List<PosDto> posList = new ArrayList<>();
 
         for (Transaction transaction : transactions) {
-            if (transaction.getCategory() == category) {
+            if (transaction.getCategory().equals(category.name())) {
                 if (posList.size() > 0) {
                     boolean wasFound = false;
                     for (int i = 0; i < posList.size(); i++) {
@@ -287,7 +287,7 @@ public class StatsManager {
                 .filter(tr -> tr.isUsedForCalculation())
                 .collect(Collectors.toList());
 
-        Map<TransactionCategory, Double> result = new HashMap<>();
+        Map<String, Double> result = new HashMap<>();
         for(Transaction transaction: transactions) {
             if(transaction.getAmount() < 0d) {
                 if (result.containsKey(transaction.getCategory())) {
@@ -314,8 +314,8 @@ public class StatsManager {
         }
 
         List<Categorized> categorized = new ArrayList<>();
-        for(Map.Entry<TransactionCategory, Double> categoryEntry: result.entrySet()) {
-            if(categoryEntry.getKey() == TransactionCategory.SPOZYWCZE) {
+        for(Map.Entry<String, Double> categoryEntry: result.entrySet()) {
+            if(categoryEntry.getKey().equals(TransactionCategory.SPOZYWCZE.name())) {
                 Map<TransactionSubcategory, Double> spozywczeSubcategories = new HashMap<>();
                 spozywczeSubcategories.put(TransactionSubcategory.SPOZYWCZE_ZAMAWIANE, resultSubcategories.get(TransactionSubcategory.SPOZYWCZE_ZAMAWIANE));
                 spozywczeSubcategories.put(TransactionSubcategory.SPOZYWCZE_SLODKOSCI, resultSubcategories.get(TransactionSubcategory.SPOZYWCZE_SLODKOSCI));
@@ -323,7 +323,7 @@ public class StatsManager {
                 spozywczeSubcategories.put(TransactionSubcategory.SPOZYWCZE_OTHER, resultSubcategories.get(TransactionSubcategory.SPOZYWCZE_OTHER));
                 categorized.add(new Categorized(categoryEntry.getKey(), categoryEntry.getValue(), spozywczeSubcategories));
             }
-            else if (categoryEntry.getKey() == TransactionCategory.CIALO) {
+            else if (categoryEntry.getKey().equals(TransactionCategory.CIALO.name())) {
                 Map<TransactionSubcategory, Double> cialoSubcategories = new HashMap<>();
                 cialoSubcategories.put(TransactionSubcategory.CIALO_HIGIENA, resultSubcategories.get(TransactionSubcategory.CIALO_HIGIENA));
                 cialoSubcategories.put(TransactionSubcategory.CIALO_ZDROWIE, resultSubcategories.get(TransactionSubcategory.CIALO_ZDROWIE));
@@ -331,7 +331,7 @@ public class StatsManager {
                 cialoSubcategories.put(TransactionSubcategory.CIALO_OTHER, resultSubcategories.get(TransactionSubcategory.CIALO_OTHER));
                 categorized.add(new Categorized(categoryEntry.getKey(), categoryEntry.getValue(), cialoSubcategories));
             }
-            else if (categoryEntry.getKey() == TransactionCategory.TRANSPORT) {
+            else if (categoryEntry.getKey().equals(TransactionCategory.TRANSPORT.name())) {
                 Map<TransactionSubcategory, Double> autoSubcategories = new HashMap<>();
                 autoSubcategories.put(TransactionSubcategory.TRANSPORT_AUTO_PALIWO, resultSubcategories.get(TransactionSubcategory.TRANSPORT_AUTO_PALIWO));
                 autoSubcategories.put(TransactionSubcategory.TRANSPORT_AUTO_SERWIS, resultSubcategories.get(TransactionSubcategory.TRANSPORT_AUTO_SERWIS));
@@ -340,13 +340,13 @@ public class StatsManager {
                 autoSubcategories.put(TransactionSubcategory.TRANSPORT_OTHER, resultSubcategories.get(TransactionSubcategory.TRANSPORT_OTHER));
                 categorized.add(new Categorized(categoryEntry.getKey(), categoryEntry.getValue(), autoSubcategories));
             }
-            else if (categoryEntry.getKey() == TransactionCategory.DZIECI) {
+            else if (categoryEntry.getKey().equals(TransactionCategory.DZIECI.name())) {
                 Map<TransactionSubcategory, Double> dzieciSubcategories = new HashMap<>();
                 dzieciSubcategories.put(TransactionSubcategory.DZIECI_PLACOWKI, resultSubcategories.get(TransactionSubcategory.DZIECI_PLACOWKI));
                 dzieciSubcategories.put(TransactionSubcategory.DZIECI_OTHER, resultSubcategories.get(TransactionSubcategory.DZIECI_OTHER));
                 categorized.add(new Categorized(categoryEntry.getKey(), categoryEntry.getValue(), dzieciSubcategories));
             }
-            else if (categoryEntry.getKey() == TransactionCategory.OPLATY) {
+            else if (categoryEntry.getKey().equals(TransactionCategory.OPLATY.name())) {
                 Map<TransactionSubcategory, Double> oplatySubcategories = new HashMap<>();
                 oplatySubcategories.put(TransactionSubcategory.OPLATY_SUBSKRYPCJE, resultSubcategories.get(TransactionSubcategory.OPLATY_SUBSKRYPCJE));
                 oplatySubcategories.put(TransactionSubcategory.OPLATY_OTHER, resultSubcategories.get(TransactionSubcategory.OPLATY_OTHER));
@@ -376,12 +376,12 @@ public class StatsManager {
             YearMonth mapKey = YearMonth.of(transaction.getDate().getYear(), transaction.getDate().getMonth());
             if (result.containsKey(mapKey)) {
                 Set<CategorizedMonthly> current = result.get(mapKey);
-                if (current.stream().filter(it -> it.getCategory() == transaction.getCategory()).count() > 0) {
+                if (current.stream().filter(it -> it.getCategory().equals(transaction.getCategory())).count() > 0) {
                     Iterator<CategorizedMonthly> itr = current.iterator();
                     CategorizedMonthly tmp;
                     while(itr.hasNext()) {
                         tmp = itr.next();
-                        if ((tmp.getCategory() == transaction.getCategory()) && (transaction.getAmount() < 0d)) {
+                        if ((tmp.getCategory().equals(transaction.getCategory())) && (transaction.getAmount() < 0d)) {
                             double newExpense = tmp.getExpense() + transaction.getAmount();
                             tmp.setExpense(newExpense);
                             break;

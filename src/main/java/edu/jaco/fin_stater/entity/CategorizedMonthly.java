@@ -15,12 +15,11 @@ public class CategorizedMonthly {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @Enumerated(EnumType.STRING)
-    private TransactionCategory category;
+    private String category;
 
     private double expense;
 
-    public CategorizedMonthly(TransactionCategory category, double expense) {
+    public CategorizedMonthly(String category, double expense) {
         this.category = category;
         this.expense = expense;
     }

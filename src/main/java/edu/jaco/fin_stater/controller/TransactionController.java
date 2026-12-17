@@ -9,7 +9,6 @@ import edu.jaco.fin_stater.repo.ViewRepository;
 import edu.jaco.fin_stater.repo.TransactionRespository;
 import edu.jaco.fin_stater.transaction.impl.PkoBpTranzMgr;
 import edu.jaco.fin_stater.transaction.impl.SantanderTranzMgr;
-import jakarta.servlet.http.HttpSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -110,5 +109,22 @@ public class TransactionController {
         statsManager.calculateCategorized();
 
         logger.info("toogleTransactionForStats - exiting");
+    }
+
+    @CrossOrigin
+    @PatchMapping("categories/update")
+    public void updateCategoryAndSubcategory(
+            @RequestParam Long id,
+            @RequestParam String category,
+            @RequestParam String subcategory
+    ) {
+        logger.info("updateCategoryAndSubcategory - entered = {}, {}, {}", id, category, subcategory);
+
+        Optional<Transaction> transaction = transactionRespository.findById(id);
+        transaction.ifPresent(tr -> {
+            logger.info("updateCategoryAndSubcategory - found transaction: " + tr);
+            tr.setCategory(category);
+            //transactionRespository.save(tr);
+        });
     }
 }

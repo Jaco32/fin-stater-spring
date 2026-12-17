@@ -99,25 +99,25 @@ public abstract class TransactionManager {
     protected void categorizeRow(Transaction transactionRow)
     {
         if(SpozywczeDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setCategory(TransactionCategory.SPOZYWCZE);
+            transactionRow.setCategory(TransactionCategory.SPOZYWCZE.name());
         } else if(CialoDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setCategory(TransactionCategory.CIALO);
+            transactionRow.setCategory(TransactionCategory.CIALO.name());
         } else if(TransportDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setCategory(TransactionCategory.TRANSPORT);
+            transactionRow.setCategory(TransactionCategory.TRANSPORT.name());
         } else if(RowerDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setCategory(TransactionCategory.ROWER);
+            transactionRow.setCategory(TransactionCategory.ROWER.name());
         } else if(DzieciDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setCategory(TransactionCategory.DZIECI);
+            transactionRow.setCategory(TransactionCategory.DZIECI.name());
         } else if(OplatyDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setCategory(TransactionCategory.OPLATY);
+            transactionRow.setCategory(TransactionCategory.OPLATY.name());
         } else if(KartaKredytowaDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setCategory(TransactionCategory.KARTA_KREDYTOWA);
+            transactionRow.setCategory(TransactionCategory.KARTA_KREDYTOWA.name());
         } else if(DomDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setCategory(TransactionCategory.DOM);
+            transactionRow.setCategory(TransactionCategory.DOM.name());
         } else if(BankomatDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setCategory(TransactionCategory.BANKOMAT);
+            transactionRow.setCategory(TransactionCategory.BANKOMAT.name());
         } else {
-            transactionRow.setCategory(TransactionCategory.OTHER);
+            transactionRow.setCategory(TransactionCategory.OTHER.name());
         }
     }
 
@@ -147,15 +147,15 @@ public abstract class TransactionManager {
         } else if(SubskrypcjeDictionary.matchTransactionRow(transactionRow)) {
             transactionRow.setSubcategory(TransactionSubcategory.OPLATY_SUBSKRYPCJE);
         } else {
-            if(transactionRow.getCategory() == TransactionCategory.SPOZYWCZE)
+            if(transactionRow.getCategory() == TransactionCategory.SPOZYWCZE.name())
                 transactionRow.setSubcategory(TransactionSubcategory.SPOZYWCZE_OTHER);
-            else if(transactionRow.getCategory() == TransactionCategory.TRANSPORT)
+            else if(transactionRow.getCategory() == TransactionCategory.TRANSPORT.name())
                 transactionRow.setSubcategory(TransactionSubcategory.TRANSPORT_OTHER);
-            else if(transactionRow.getCategory() == TransactionCategory.CIALO)
+            else if(transactionRow.getCategory() == TransactionCategory.CIALO.name())
                 transactionRow.setSubcategory(TransactionSubcategory.CIALO_OTHER);
-            else if(transactionRow.getCategory() == TransactionCategory.DZIECI)
+            else if(transactionRow.getCategory() == TransactionCategory.DZIECI.name())
                 transactionRow.setSubcategory(TransactionSubcategory.DZIECI_OTHER);
-            else if(transactionRow.getCategory() == TransactionCategory.OPLATY)
+            else if(transactionRow.getCategory() == TransactionCategory.OPLATY.name())
                 transactionRow.setSubcategory(TransactionSubcategory.OPLATY_OTHER);
             else
                 transactionRow.setSubcategory(TransactionSubcategory.OTHER);

@@ -17,6 +17,7 @@ public class WebSecurityConfigBasic {
                         "/user/login",
                         "/transaction",
                         "/transaction/upload/",
+                        "/transaction/categories/update",
                         "/stat",
                         "/stat/*",
                         "/stat/clear"

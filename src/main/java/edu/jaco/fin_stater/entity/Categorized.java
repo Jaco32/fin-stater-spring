@@ -1,6 +1,5 @@
 package edu.jaco.fin_stater.entity;
 
-import edu.jaco.fin_stater.transaction.enums.TransactionCategory;
 import edu.jaco.fin_stater.transaction.enums.TransactionSubcategory;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -18,8 +17,7 @@ public class Categorized {
     private Long id;
 
     @Getter
-    @Enumerated(EnumType.STRING)
-    private TransactionCategory category;
+    private String category;
 
     @Getter
     private double expense;
@@ -29,7 +27,7 @@ public class Categorized {
     @SQLOrder("subcategory_stat ASC")
     private Map<TransactionSubcategory, Double> subcategoryStat;
 
-    public Categorized(TransactionCategory category,
+    public Categorized(String category,
                        double expense,
                        Map<TransactionSubcategory, Double> subcategoryStat)
     {
