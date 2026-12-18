@@ -18,4 +18,9 @@ public enum TransactionCategory {
     TransactionCategory(String transactionCategory) {
         this.transactionCategory = transactionCategory;
     }
+
+    @Override
+    public String toString() {
+        return transactionCategory;
+    }
 }

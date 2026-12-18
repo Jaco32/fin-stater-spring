@@ -99,25 +99,25 @@ public abstract class TransactionManager {
     protected void categorizeRow(Transaction transactionRow)
     {
         if(SpozywczeDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setCategory(TransactionCategory.SPOZYWCZE.name());
+            transactionRow.setCategory(TransactionCategory.SPOZYWCZE.toString());
         } else if(CialoDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setCategory(TransactionCategory.CIALO.name());
+            transactionRow.setCategory(TransactionCategory.CIALO.toString());
         } else if(TransportDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setCategory(TransactionCategory.TRANSPORT.name());
+            transactionRow.setCategory(TransactionCategory.TRANSPORT.toString());
         } else if(RowerDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setCategory(TransactionCategory.ROWER.name());
+            transactionRow.setCategory(TransactionCategory.ROWER.toString());
         } else if(DzieciDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setCategory(TransactionCategory.DZIECI.name());
+            transactionRow.setCategory(TransactionCategory.DZIECI.toString());
         } else if(OplatyDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setCategory(TransactionCategory.OPLATY.name());
+            transactionRow.setCategory(TransactionCategory.OPLATY.toString());
         } else if(KartaKredytowaDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setCategory(TransactionCategory.KARTA_KREDYTOWA.name());
+            transactionRow.setCategory(TransactionCategory.KARTA_KREDYTOWA.toString());
         } else if(DomDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setCategory(TransactionCategory.DOM.name());
+            transactionRow.setCategory(TransactionCategory.DOM.toString());
         } else if(BankomatDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setCategory(TransactionCategory.BANKOMAT.name());
+            transactionRow.setCategory(TransactionCategory.BANKOMAT.toString());
         } else {
-            transactionRow.setCategory(TransactionCategory.OTHER.name());
+            transactionRow.setCategory(TransactionCategory.OTHER.toString());
         }
     }
 
@@ -147,15 +147,15 @@ public abstract class TransactionManager {
         } else if(SubskrypcjeDictionary.matchTransactionRow(transactionRow)) {
             transactionRow.setSubcategory(TransactionSubcategory.OPLATY_SUBSKRYPCJE);
         } else {
-            if(transactionRow.getCategory() == TransactionCategory.SPOZYWCZE.name())
+            if(transactionRow.getCategory() == TransactionCategory.SPOZYWCZE.toString())
                 transactionRow.setSubcategory(TransactionSubcategory.SPOZYWCZE_OTHER);
-            else if(transactionRow.getCategory() == TransactionCategory.TRANSPORT.name())
+            else if(transactionRow.getCategory() == TransactionCategory.TRANSPORT.toString())
                 transactionRow.setSubcategory(TransactionSubcategory.TRANSPORT_OTHER);
-            else if(transactionRow.getCategory() == TransactionCategory.CIALO.name())
+            else if(transactionRow.getCategory() == TransactionCategory.CIALO.toString())
                 transactionRow.setSubcategory(TransactionSubcategory.CIALO_OTHER);
-            else if(transactionRow.getCategory() == TransactionCategory.DZIECI.name())
+            else if(transactionRow.getCategory() == TransactionCategory.DZIECI.toString())
                 transactionRow.setSubcategory(TransactionSubcategory.DZIECI_OTHER);
-            else if(transactionRow.getCategory() == TransactionCategory.OPLATY.name())
+            else if(transactionRow.getCategory() == TransactionCategory.OPLATY.toString())
                 transactionRow.setSubcategory(TransactionSubcategory.OPLATY_OTHER);
             else
                 transactionRow.setSubcategory(TransactionSubcategory.OTHER);
