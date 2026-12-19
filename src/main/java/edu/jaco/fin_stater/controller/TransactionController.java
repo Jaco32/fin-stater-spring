@@ -124,7 +124,7 @@ public class TransactionController {
         transaction.ifPresent(tr -> {
             logger.info("updateCategoryAndSubcategory - found transaction: " + tr);
             tr.setCategory(category);
-            //transactionRespository.save(tr);
+            transactionRespository.save(tr);
         });
     }
 }

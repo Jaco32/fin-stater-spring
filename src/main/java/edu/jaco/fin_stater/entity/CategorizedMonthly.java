@@ -1,6 +1,5 @@
 package edu.jaco.fin_stater.entity;
 
-import edu.jaco.fin_stater.transaction.enums.TransactionCategory;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;

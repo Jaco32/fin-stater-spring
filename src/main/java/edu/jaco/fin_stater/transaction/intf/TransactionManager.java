@@ -123,42 +123,42 @@ public abstract class TransactionManager {
 
     protected void subCategorizeRow(Transaction transactionRow) {
         if(ZamawianeDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setSubcategory(TransactionSubcategory.SPOZYWCZE_ZAMAWIANE);
+            transactionRow.setSubcategory(TransactionSubcategory.SPOZYWCZE_ZAMAWIANE.toString());
         } else if(SlodkosciDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setSubcategory(TransactionSubcategory.SPOZYWCZE_SLODKOSCI);
+            transactionRow.setSubcategory(TransactionSubcategory.SPOZYWCZE_SLODKOSCI.toString());
         } else if(MarketyDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setSubcategory(TransactionSubcategory.SPOZYWCZE_MARKETY);
+            transactionRow.setSubcategory(TransactionSubcategory.SPOZYWCZE_MARKETY.toString());
         } else if(PaliwoDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setSubcategory(TransactionSubcategory.TRANSPORT_AUTO_PALIWO);
+            transactionRow.setSubcategory(TransactionSubcategory.TRANSPORT_AUTO_PALIWO.toString());
         } else if(SerwisDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setSubcategory(TransactionSubcategory.TRANSPORT_AUTO_SERWIS);
+            transactionRow.setSubcategory(TransactionSubcategory.TRANSPORT_AUTO_SERWIS.toString());
         } else if(ParkingDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setSubcategory(TransactionSubcategory.TRANSPORT_PARKING);
+            transactionRow.setSubcategory(TransactionSubcategory.TRANSPORT_PARKING.toString());
         } else if(BiletyDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setSubcategory(TransactionSubcategory.TRANSPORT_BILETY);
+            transactionRow.setSubcategory(TransactionSubcategory.TRANSPORT_BILETY.toString());
         } else if(HigienaDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setSubcategory(TransactionSubcategory.CIALO_HIGIENA);
+            transactionRow.setSubcategory(TransactionSubcategory.CIALO_HIGIENA.toString());
         } else if(ZdrowieDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setSubcategory(TransactionSubcategory.CIALO_ZDROWIE);
+            transactionRow.setSubcategory(TransactionSubcategory.CIALO_ZDROWIE.toString());
         } else if(BeautyDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setSubcategory(TransactionSubcategory.CIALO_BEAUTY);
+            transactionRow.setSubcategory(TransactionSubcategory.CIALO_BEAUTY.toString());
         } else if(PlacowkiDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setSubcategory(TransactionSubcategory.DZIECI_PLACOWKI);
+            transactionRow.setSubcategory(TransactionSubcategory.DZIECI_PLACOWKI.toString());
         } else if(SubskrypcjeDictionary.matchTransactionRow(transactionRow)) {
-            transactionRow.setSubcategory(TransactionSubcategory.OPLATY_SUBSKRYPCJE);
+            transactionRow.setSubcategory(TransactionSubcategory.OPLATY_SUBSKRYPCJE.toString());
         } else {
             if(transactionRow.getCategory() == TransactionCategory.SPOZYWCZE.toString())
-                transactionRow.setSubcategory(TransactionSubcategory.SPOZYWCZE_OTHER);
+                transactionRow.setSubcategory(TransactionSubcategory.SPOZYWCZE_OTHER.toString());
             else if(transactionRow.getCategory() == TransactionCategory.TRANSPORT.toString())
-                transactionRow.setSubcategory(TransactionSubcategory.TRANSPORT_OTHER);
+                transactionRow.setSubcategory(TransactionSubcategory.TRANSPORT_OTHER.toString());
             else if(transactionRow.getCategory() == TransactionCategory.CIALO.toString())
-                transactionRow.setSubcategory(TransactionSubcategory.CIALO_OTHER);
+                transactionRow.setSubcategory(TransactionSubcategory.CIALO_OTHER.toString());
             else if(transactionRow.getCategory() == TransactionCategory.DZIECI.toString())
-                transactionRow.setSubcategory(TransactionSubcategory.DZIECI_OTHER);
+                transactionRow.setSubcategory(TransactionSubcategory.DZIECI_OTHER.toString());
             else if(transactionRow.getCategory() == TransactionCategory.OPLATY.toString())
-                transactionRow.setSubcategory(TransactionSubcategory.OPLATY_OTHER);
+                transactionRow.setSubcategory(TransactionSubcategory.OPLATY_OTHER.toString());
             else
-                transactionRow.setSubcategory(TransactionSubcategory.OTHER);
+                transactionRow.setSubcategory(TransactionSubcategory.OTHER.toString());
         }
     }
 

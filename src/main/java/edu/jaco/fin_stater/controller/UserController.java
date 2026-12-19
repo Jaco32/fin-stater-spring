@@ -58,25 +58,7 @@ public class UserController {
         "type varchar(255)," +
         "category varchar(255)," +
         "frequency enum ('MONTHLY','OTHER','YEARLY'), " +
-        "subcategory enum (" +
-            "'SPOZYWCZE_ZAMAWIANE'," +
-            "'SPOZYWCZE_SLODKOSCI'," +
-            "'SPOZYWCZE_MARKETY'," +
-            "'SPOZYWCZE_OTHER'," +
-            "'CIALO_ZDROWIE'," +
-            "'CIALO_HIGIENA'," +
-            "'CIALO_BEAUTY'," +
-            "'CIALO_OTHER'," +
-            "'TRANSPORT_AUTO_PALIWO'," +
-            "'TRANSPORT_AUTO_SERWIS'," +
-            "'TRANSPORT_PARKING'," +
-            "'TRANSPORT_BILETY'," +
-            "'TRANSPORT_OTHER'," +
-            "'DZIECI_PLACOWKI'," +
-            "'DZIECI_OTHER'," +
-            "'OPLATY_SUBSKRYPCJE'," +
-            "'OPLATY_OTHER'," +
-            "'OTHER'), " +
+        "subcategory varchar(255)," +
         "file_name varchar(255)," +
         "primary key (id))";
 
