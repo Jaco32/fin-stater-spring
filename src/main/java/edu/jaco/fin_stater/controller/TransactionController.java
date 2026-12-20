@@ -122,8 +122,9 @@ public class TransactionController {
 
         Optional<Transaction> transaction = transactionRespository.findById(id);
         transaction.ifPresent(tr -> {
-            logger.info("updateCategoryAndSubcategory - found transaction: " + tr);
+            logger.info("updateCategoryAndSubcategory - found transaction: {}", tr);
             tr.setCategory(category);
+            tr.setSubcategory(subcategory);
             transactionRespository.save(tr);
         });
     }
